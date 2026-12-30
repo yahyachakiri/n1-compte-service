@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: compte-service
+  datasource:
+    url: jdbc:h2:mem:comptes
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  data:
+    rest:
+      # Séparé de l'API écrite à la main, qui est sous /api
+      base-path: /data
+  mvc:
+    problemdetails:
+      enabled: true
+  graphql:
+    graphiql:
+      enabled: true

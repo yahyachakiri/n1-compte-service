@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "compte-service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "compteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Lister les comptes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/comptes"
+      }
+    },
+    {
+      "name": "Créer un compte",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Compte créé', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('compteId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/comptes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 500,\n  \"type\": \"EPARGNE\",\n  \"devise\": \"MAD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Consulter le compte créé",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/comptes/{{compteId}}"
+      }
+    },
+    {
+      "name": "Modifier le compte créé",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/comptes/{{compteId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 750,\n  \"type\": \"EPARGNE\",\n  \"devise\": \"MAD\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Projection Spring Data REST",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/data/comptes?projection=resume"
+      }
+    },
+    {
+      "name": "Recherche par type",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/data/comptes/search/par-type?type=COURANT"
+      }
+    },
+    {
+      "name": "GraphQL : lister les comptes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{ comptes { id solde type devise } }\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Supprimer le compte créé",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/comptes/{{compteId}}"
+      }
+    }
+  ]
+}
